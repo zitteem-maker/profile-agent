@@ -5,7 +5,7 @@ const I18N = {
   fr: {
     brandSub: "Agent de profil",
     heroHi: "Bonjour, je suis",
-    heroSticker: "Ops IA-native ✳",
+    heroSticker: "Ops IA\u2011native ✳",
     heroLede: "Posez vos questions sur mon parcours : opérations, customer success et les outils qui les font tenir.",
     cv: "Mon CV (PDF)",
     cvShort: "CV",
@@ -223,6 +223,7 @@ function renderTurnstile() {
   state.turnstileWidget = window.turnstile.render("#turnstile-box", {
     sitekey: state.config.turnstileSiteKey,
     language: state.lang,
+    theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
     callback: (token) => {
       state.turnstileToken = token;
       updateSubmitState();
@@ -499,6 +500,9 @@ async function deleteData() {
 
 // ---------- Événements ----------
 
+window.addEventListener("themechange", () => {
+  if (state.turnstileWidget !== null) renderTurnstile();
+});
 $("lang-toggle").addEventListener("click", () => {
   state.lang = state.lang === "fr" ? "en" : "fr";
   applyLanguage();

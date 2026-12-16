@@ -135,6 +135,15 @@ button, .btn-primary, .btn-outline, .btn-ghost, .btn-danger { border-radius: var
   border: 1px dashed rgba(255, 255, 255, .65); pointer-events: none;
 }
 
+/* Texte plus gras dans les cartes */
+.theme-card-hint { font-weight: 600; }
+.theme-card-title { font-weight: 700; }
+.theme-panel-title { font-weight: 700; }
+.question { font-weight: 600; }
+.welcome p { font-weight: 500; }
+.msg { font-weight: 500; }
+.theme-toggle { width: 42px; height: 42px; padding: 0; display: inline-grid; place-items: center; }
+
 @media (prefers-reduced-motion: reduce) {
   .theme-card, .question, .btn-primary { transition: none; }
   .theme-card:hover, .btn-primary:hover, .btn-outline:hover, .btn-ghost:hover, .question:hover { transform: none; }
@@ -142,4 +151,47 @@ button, .btn-primary, .btn-outline, .btn-ghost, .btn-danger { border-radius: var
 /* Si le navigateur ne sait pas flouter l'arrière-plan : fond plus opaque pour rester lisible */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .card, .welcome, .theme-card, .theme-panel, .msg-bot, .dialog, .notice, .notice-ok, .topbar, .composer { background: rgba(255, 255, 255, .92); }
+}
+
+/* ================= THÈME SOMBRE (par défaut) ================= */
+html:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #101114; --surface: #17181C; --text: #F3F3F0; --muted: #A9ABB3; --border: #34363D;
+  --deep: #F3F3F0; --deep-2: #9AA6FF; --blue: #8190FF; --focus: #9AA6FF; --danger: #FF8F86;
+  --sage-light: rgba(255, 255, 255, .09); --sage-pale: rgba(255, 255, 255, .06);
+  --glass: rgba(255, 255, 255, .07);
+  --glass-strong: rgba(255, 255, 255, .12);
+  --glass-edge: rgba(255, 255, 255, .17);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4);
+  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, .20), inset 0 -1px 0 rgba(255, 255, 255, .04);
+}
+html:not([data-theme="light"]) body { background: #14151A; }
+html:not([data-theme="light"]) body::before {
+  background:
+    radial-gradient(40vmax 40vmax at 12% 6%, rgba(255, 255, 255, .09), transparent 62%),
+    radial-gradient(46vmax 46vmax at 92% 42%, rgba(150, 155, 172, .15), transparent 62%),
+    radial-gradient(50vmax 50vmax at 18% 100%, rgba(185, 189, 202, .20), transparent 62%),
+    linear-gradient(180deg, #0B0C0F 0%, #17181D 55%, #2A2C33 100%);
+}
+html:not([data-theme="light"]) .theme-card:hover { box-shadow: 0 14px 34px rgba(0, 0, 0, .55), var(--glass-inner); background: var(--glass-strong); }
+html:not([data-theme="light"]) .theme-card-count { background: rgba(129, 144, 255, .18); color: #B4BDFF; }
+html:not([data-theme="light"]) .theme-back { background: rgba(129, 144, 255, .16); }
+html:not([data-theme="light"]) .question { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .13); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10); }
+html:not([data-theme="light"]) .question:hover { background: rgba(255, 255, 255, .15); border-color: rgba(154, 166, 255, .7); color: #fff; }
+html:not([data-theme="light"]) .btn-outline:hover, html:not([data-theme="light"]) .btn-ghost:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, .5), var(--glass-inner); }
+html:not([data-theme="light"]) .btn-primary:disabled { background: rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .45); }
+html:not([data-theme="light"]) .field input, html:not([data-theme="light"]) .composer textarea { background: rgba(255, 255, 255, .07); color: var(--text); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35); }
+html:not([data-theme="light"]) .field input:focus, html:not([data-theme="light"]) .composer textarea:focus { background: rgba(255, 255, 255, .12); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(129, 144, 255, .25); }
+html:not([data-theme="light"]) .composer textarea:disabled { background: rgba(255, 255, 255, .04); }
+html:not([data-theme="light"]) .field input::placeholder, html:not([data-theme="light"]) .composer textarea::placeholder { color: var(--muted); }
+html:not([data-theme="light"]) .msg-user { background: linear-gradient(180deg, #5668FF, #2B3FE0); color: #fff; }
+html:not([data-theme="light"]) .composer { box-shadow: 0 -6px 24px rgba(0, 0, 0, .35), var(--glass-inner); }
+html:not([data-theme="light"]) .topbar { box-shadow: 0 4px 20px rgba(0, 0, 0, .4); }
+html:not([data-theme="light"]) .dialog { box-shadow: 0 24px 60px rgba(0, 0, 0, .6), var(--glass-inner); background: rgba(34, 35, 41, .82); }
+html:not([data-theme="light"]) .dialog::backdrop { background: rgba(0, 0, 0, .55); }
+html:not([data-theme="light"]) .hero-sticker { box-shadow: 0 14px 30px rgba(0, 0, 0, .5), inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -8px 18px rgba(10, 20, 120, .35); }
+html:not([data-theme="light"]) .doc blockquote { background: var(--glass); }
+html:not([data-theme="light"]) .notice { border-left-color: var(--blue); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:not([data-theme="light"]) .card, html:not([data-theme="light"]) .welcome, html:not([data-theme="light"]) .theme-card, html:not([data-theme="light"]) .theme-panel, html:not([data-theme="light"]) .msg-bot, html:not([data-theme="light"]) .dialog, html:not([data-theme="light"]) .notice, html:not([data-theme="light"]) .notice-ok, html:not([data-theme="light"]) .topbar, html:not([data-theme="light"]) .composer { background: rgba(28, 29, 34, .96); }
 }
