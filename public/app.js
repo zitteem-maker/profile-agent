@@ -42,6 +42,8 @@ const I18N = {
     cancel: "Annuler",
     deleteConfirm: "Supprimer",
     editPlaceholder: "Complétez la partie entre crochets, puis envoyez.",
+    backToThemes: "← Tous les thèmes",
+    questionCount: (n) => `${n} questions`,
     tooLong: "Votre message dépasse 1 000 caractères.",
     errors: {
       invalid_field: "Vérifiez les champs : tous sont obligatoires sauf le téléphone, et l'email doit être valide.",
@@ -96,6 +98,8 @@ const I18N = {
     cancel: "Cancel",
     deleteConfirm: "Delete",
     editPlaceholder: "Fill in the part in brackets, then send.",
+    backToThemes: "← All topics",
+    questionCount: (n) => `${n} questions`,
     tooLong: "Your message is longer than 1,000 characters.",
     errors: {
       invalid_field: "Please check the fields: all are required except phone, and the email must be valid.",
@@ -306,29 +310,54 @@ function questionLabel(fr) {
   return state.lang === "en" ? state.faqEn[fr] || fr : fr;
 }
 
+// Cartes de thèmes ; un clic remplace les cartes par la liste des questions du thème.
 function renderThemes() {
-  const row = $("theme-row");
+  const grid = $("theme-row");
   const panel = $("theme-panel");
   if (!state.faq) return;
-  row.replaceChildren(
+  const open = state.faq.sections.find((s) => s.id === state.openTheme);
+
+  grid.hidden = !!open;
+  grid.replaceChildren(
     ...state.faq.sections.map((section) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "chip";
-      button.role = "tab";
-      button.textContent = section.label[state.lang];
-      button.setAttribute("aria-selected", String(state.openTheme === section.id));
-      button.addEventListener("click", () => {
-        state.openTheme = state.openTheme === section.id ? null : section.id;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "theme-card";
+      const title = document.createElement("span");
+      title.className = "theme-card-title";
+      title.textContent = section.label[state.lang];
+      const hint = document.createElement("span");
+      hint.className = "theme-card-hint";
+      hint.textContent = section.hint?.[state.lang] || "";
+      const count = document.createElement("span");
+      count.className = "theme-card-count";
+      count.textContent = t("questionCount")(section.questions.length);
+      card.append(title, hint, count);
+      card.addEventListener("click", () => {
+        state.openTheme = section.id;
         renderThemes();
+        panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
       });
-      return button;
+      return card;
     })
   );
-  const open = state.faq.sections.find((s) => s.id === state.openTheme);
+
   panel.hidden = !open;
   if (!open) return panel.replaceChildren();
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "theme-back";
+  back.textContent = t("backToThemes");
+  back.addEventListener("click", () => {
+    state.openTheme = null;
+    renderThemes();
+  });
+  const heading = document.createElement("h2");
+  heading.className = "theme-panel-title";
+  heading.textContent = open.label[state.lang];
   panel.replaceChildren(
+    back,
+    heading,
     ...open.questions.map((fr) => {
       const button = document.createElement("button");
       button.type = "button";
