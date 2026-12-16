@@ -7,20 +7,19 @@
   --glass: rgba(255, 255, 255, .46);
   --glass-strong: rgba(255, 255, 255, .66);
   --glass-edge: rgba(255, 255, 255, .85);
-  --glass-shadow: 0 8px 28px rgba(31, 51, 214, .12), 0 1px 3px rgba(18, 18, 18, .08);
+  --glass-shadow: 0 8px 28px rgba(18, 18, 24, .12), 0 1px 3px rgba(18, 18, 18, .08);
   --glass-inner: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25);
 }
 
-/* Fond coloré flou : c'est ce qui donne de la matière au verre */
-body { background: #EEF0FB; }
+/* Fond en dégradé de gris (blanc cassé en haut, gris en bas) : il donne de la matière au verre */
+body { background: #E4E5E8; }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(42vmax 42vmax at 8% 6%, rgba(31, 51, 214, .30), transparent 60%),
-    radial-gradient(38vmax 38vmax at 95% 18%, rgba(255, 170, 140, .38), transparent 60%),
-    radial-gradient(46vmax 46vmax at 70% 96%, rgba(150, 120, 255, .30), transparent 60%),
-    radial-gradient(34vmax 34vmax at 4% 88%, rgba(120, 220, 200, .30), transparent 60%),
-    #F3F4FB;
+    radial-gradient(40vmax 40vmax at 12% 8%, rgba(255, 255, 255, .95), transparent 62%),
+    radial-gradient(46vmax 46vmax at 92% 40%, rgba(120, 124, 134, .28), transparent 62%),
+    radial-gradient(50vmax 50vmax at 20% 100%, rgba(90, 94, 104, .38), transparent 62%),
+    linear-gradient(180deg, #F6F6F4 0%, #DEDFE2 55%, #B9BBC1 100%);
 }
 
 /* Surface « verre » commune */
@@ -38,7 +37,7 @@ body::before {
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 1px solid var(--glass-edge);
-  box-shadow: 0 4px 20px rgba(31, 51, 214, .08);
+  box-shadow: 0 4px 20px rgba(18, 18, 24, .08);
 }
 
 /* Bords arrondis partout */
@@ -57,7 +56,7 @@ body::before {
 .theme-card:hover {
   transform: translateY(-3px);
   background: var(--glass-strong);
-  box-shadow: 0 14px 34px rgba(31, 51, 214, .20), var(--glass-inner);
+  box-shadow: 0 14px 34px rgba(18, 18, 24, .20), var(--glass-inner);
 }
 .theme-card:active { transform: translateY(0) scale(.99); }
 .theme-card-title { color: var(--blue); }
@@ -87,9 +86,9 @@ button, .btn-primary, .btn-outline, .btn-ghost, .btn-danger { border-radius: var
 .btn-outline, .btn-ghost {
   background: var(--glass); color: var(--text); border: 1px solid var(--glass-edge);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  box-shadow: 0 4px 14px rgba(31, 51, 214, .10), var(--glass-inner);
+  box-shadow: 0 4px 14px rgba(18, 18, 24, .10), var(--glass-inner);
 }
-.btn-outline:hover, .btn-ghost:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(31, 51, 214, .16), var(--glass-inner); }
+.btn-outline:hover, .btn-ghost:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(18, 18, 24, .16), var(--glass-inner); }
 .topbar .btn-ghost { border-color: var(--glass-edge); }
 .topbar .btn-primary { background: linear-gradient(180deg, rgba(86, 104, 255, .95), rgba(31, 51, 214, .95)); }
 
@@ -111,12 +110,12 @@ button, .btn-primary, .btn-outline, .btn-ghost, .btn-danger { border-radius: var
   background: var(--glass-strong);
   -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--glass-edge); border-radius: var(--r-lg); padding: 12px 14px;
-  box-shadow: 0 -6px 24px rgba(31, 51, 214, .10), var(--glass-inner);
+  box-shadow: 0 -6px 24px rgba(18, 18, 24, .10), var(--glass-inner);
 }
 
 /* Fenêtres */
-.dialog { box-shadow: 0 24px 60px rgba(31, 51, 214, .25), var(--glass-inner); background: var(--glass-strong); }
-.dialog::backdrop { background: rgba(40, 50, 110, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dialog { box-shadow: 0 24px 60px rgba(18, 18, 24, .28), var(--glass-inner); background: var(--glass-strong); }
+.dialog::backdrop { background: rgba(30, 32, 38, .40); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
 /* Macaron « Ops IA-native » : un rond de verre bleu, légèrement penché */
 .hero-sticker {
