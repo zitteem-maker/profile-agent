@@ -1,0 +1,289 @@
+/* VERSION TEST : style « liquid glass » (verre dépoli) + bords arrondis + macaron.
+   Chargé après styles.css. Pour revenir à l'ancien rendu : retirer la ligne <link> de glass.css dans index.html. */
+:root {
+  --r-lg: 26px;   /* grandes cartes, panneaux, fenêtres */
+  --r-md: 18px;   /* cartes de thèmes, bulles, champs */
+  --r-sm: 14px;   /* questions, boutons */
+  --glass: rgba(255, 255, 255, .46);
+  --glass-strong: rgba(255, 255, 255, .66);
+  --glass-edge: rgba(255, 255, 255, .85);
+  --glass-shadow: 0 8px 28px rgba(18, 18, 24, .12), 0 1px 3px rgba(18, 18, 18, .08);
+  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25);
+}
+
+/* Fond en dégradé de gris (blanc cassé en haut, gris en bas) : il donne de la matière au verre */
+body { background: #E4E5E8; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40vmax 40vmax at 12% 8%, rgba(255, 255, 255, .95), transparent 62%),
+    radial-gradient(46vmax 46vmax at 92% 40%, rgba(120, 124, 134, .28), transparent 62%),
+    radial-gradient(50vmax 50vmax at 20% 100%, rgba(90, 94, 104, .38), transparent 62%),
+    linear-gradient(180deg, #F6F6F4 0%, #DEDFE2 55%, #B9BBC1 100%);
+}
+
+/* Surface « verre » commune */
+.card, .welcome, .theme-card, .theme-panel, .msg-bot, .dialog, .notice, .notice-ok {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+}
+
+/* Barre du haut */
+.topbar {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--glass-edge);
+  box-shadow: 0 4px 20px rgba(18, 18, 24, .08);
+}
+
+/* Barre du haut : reste « verre » (teinte, bord brillant, ombre) mais opaque à 99 % + flou fort :
+   rien du contenu qui défile dessous n'est visible. */
+.topbar {
+  background: linear-gradient(180deg, rgba(251, 251, 249, .995), rgba(236, 237, 240, .99));
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+}
+html:not([data-theme="light"]) .topbar {
+  background: linear-gradient(180deg, rgba(34, 35, 41, .995), rgba(22, 23, 27, .99));
+}
+
+/* Bords arrondis partout */
+.card, .welcome, .theme-panel, .dialog { border-radius: var(--r-lg); }
+.theme-card, .msg, .notice, .notice-ok { border-radius: var(--r-md); }
+.msg-user { border-bottom-right-radius: 6px; }
+.msg-bot { border-bottom-left-radius: 6px; }
+.msg-bot code, .doc code { border-radius: 8px; }
+.doc blockquote { border-radius: 14px; background: var(--glass); }
+
+/* Cartes de thèmes */
+.theme-card {
+  padding: 15px 14px; gap: 5px; color: var(--text);
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+.theme-card:hover {
+  transform: translateY(-3px);
+  background: var(--glass-strong);
+  box-shadow: 0 14px 34px rgba(18, 18, 24, .20), var(--glass-inner);
+}
+.theme-card:active { transform: translateY(0) scale(.99); }
+.theme-card-title { color: var(--blue); }
+.theme-card-count {
+  align-self: flex-start; margin-top: auto; padding: 2px 9px; border-radius: 999px;
+  background: rgba(31, 51, 214, .10); color: var(--blue); opacity: 1; font-weight: 600;
+}
+
+/* Liste des questions */
+.question {
+  border-radius: var(--r-sm); background: rgba(255, 255, 255, .55);
+  border: 1px solid rgba(255, 255, 255, .8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.question:hover { background: #fff; border-color: rgba(31, 51, 214, .45); transform: translateX(2px); }
+.theme-back { border-radius: 999px; padding: 6px 12px; background: rgba(31, 51, 214, .08); }
+
+/* Boutons : verre bleu brillant (principal) et verre clair (autres) */
+button, .btn-primary, .btn-outline, .btn-ghost, .btn-danger { border-radius: var(--r-sm); }
+.btn-primary {
+  background: linear-gradient(180deg, rgba(86, 104, 255, .95), rgba(31, 51, 214, .95));
+  color: #fff; border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: 0 8px 20px rgba(31, 51, 214, .32), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.btn-primary:hover { background: linear-gradient(180deg, rgba(100, 118, 255, 1), rgba(40, 62, 230, 1)); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(31, 51, 214, .38), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.btn-primary:disabled { background: rgba(160, 165, 190, .7); box-shadow: none; transform: none; }
+.btn-outline, .btn-ghost {
+  background: var(--glass); color: var(--text); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 4px 14px rgba(18, 18, 24, .10), var(--glass-inner);
+}
+.btn-outline:hover, .btn-ghost:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(18, 18, 24, .16), var(--glass-inner); }
+.topbar .btn-ghost { border-color: var(--glass-edge); }
+.topbar .btn-primary { background: linear-gradient(180deg, rgba(86, 104, 255, .95), rgba(31, 51, 214, .95)); }
+
+/* Champs de saisie */
+.field input, .composer textarea {
+  border-radius: var(--r-md); background: rgba(255, 255, 255, .6); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 3px rgba(18, 18, 18, .06);
+}
+.field input:focus, .composer textarea:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31, 51, 214, .16); }
+
+/* Sur téléphone, le macaron reste à droite du nom */
+.hero-row { flex-wrap: nowrap; align-items: center; }
+.hero-name { min-width: 0; }
+@media (min-width: 720px) { .hero-sticker { width: 108px; font-size: .74rem; padding: 14px; } }
+
+/* Barre de saisie du bas : verre elle aussi */
+.composer {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-edge); border-radius: var(--r-lg); padding: 12px 14px;
+  box-shadow: 0 -6px 24px rgba(18, 18, 24, .10), var(--glass-inner);
+}
+
+/* Barre de saisie du bas : même traitement que la barre du haut (opaque à 99 %, flou fort). */
+.composer {
+  background: linear-gradient(180deg, rgba(251, 251, 249, .995), rgba(236, 237, 240, .99));
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+}
+html:not([data-theme="light"]) .composer {
+  background: linear-gradient(180deg, rgba(34, 35, 41, .995), rgba(22, 23, 27, .99));
+}
+
+/* Fenêtres */
+.dialog { box-shadow: 0 24px 60px rgba(18, 18, 24, .28), var(--glass-inner); background: var(--glass-strong); }
+.dialog::backdrop { background: rgba(30, 32, 38, .40); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* Macaron « Ops IA-native » : un rond de verre bleu, légèrement penché */
+.hero-sticker {
+  align-self: center; flex: none; display: grid; place-items: center; text-align: center;
+  width: 88px; aspect-ratio: 1; padding: 10px; border-radius: 50%;
+  font-size: .6rem; line-height: 1.2; letter-spacing: .06em; text-wrap: balance;
+  color: #fff; transform: rotate(-9deg);
+  background:
+    radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, .55), transparent 55%),
+    linear-gradient(160deg, #4F63FF, #1F33D6 70%);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 14px 30px rgba(31, 51, 214, .38), inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -8px 18px rgba(10, 20, 120, .35);
+  position: relative;
+}
+.hero-sticker::after {  /* fin liseré en pointillés, comme un tampon */
+  content: ""; position: absolute; inset: 5px; border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, .65); pointer-events: none;
+}
+
+/* ================= MISE EN PAGE DU CHAT : seule la conversation défile ================= */
+body.in-chat { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+body.in-chat main { display: flex; flex-direction: column; min-height: 0; padding: 8px 12px 0; }
+body.in-chat #chat { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* En-tête compact pendant le chat */
+body.in-chat .hero { padding: 0; flex: none; }
+body.in-chat .hero-hi, body.in-chat .hero-lede { display: none; }
+body.in-chat .hero-row { align-items: center; flex-wrap: nowrap; }
+body.in-chat .hero-name { margin: 0; font-size: clamp(1.7rem, 7vw, 2.3rem); }
+body.in-chat .hero-sticker { width: 58px; padding: 6px; font-size: .46rem; letter-spacing: .04em; border-width: 1px; }
+body.in-chat .hero-sticker::after { inset: 3px; }
+
+/* Thèmes épinglés : une rangée de petites cartes, toujours visible */
+.themes { position: relative; flex: none; z-index: 6; }
+.theme-row {
+  display: flex; grid-template-columns: none; gap: 8px; overflow-x: auto; overflow-y: hidden;
+  padding: 4px 2px 8px; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.theme-row::-webkit-scrollbar { display: none; }
+.theme-card {
+  flex: 1 0 auto; min-width: 124px; max-width: 190px; padding: 9px 12px; gap: 2px;
+  scroll-snap-align: start; justify-content: center;
+}
+.theme-card-title { font-size: .88rem; }
+.theme-card-hint { display: none; }
+.theme-card-count { margin-top: 2px; padding-top: 0; font-size: .72rem; }
+.theme-card[aria-pressed="true"] {
+  background: var(--glass-strong); border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(31, 51, 214, .28), var(--glass-shadow), var(--glass-inner);
+}
+@media (min-width: 720px) {
+  .theme-card { flex: 1 1 0; min-width: 0; max-width: none; padding: 9px 10px; }
+  .theme-card-title { font-size: .82rem; }
+}
+@media (max-width: 719px) {
+  .theme-row { -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); }
+}
+
+/* Liste des questions : par-dessus la conversation, sans la décaler */
+.theme-panel {
+  position: absolute; top: calc(100% - 4px); left: 0; right: 0; z-index: 7;
+  max-height: min(52vh, 400px); overflow-y: auto; padding: 12px;
+  background: rgba(251, 251, 249, .985); box-shadow: 0 18px 44px rgba(18, 18, 24, .28), var(--glass-inner);
+}
+.theme-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.theme-panel-title { margin: 0; }
+.theme-back { flex: none; }
+
+/* Zone de conversation : la seule qui défile */
+.convo {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 10px; padding: 2px 2px 6px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.convo .messages { margin-top: auto; }
+
+/* « Pourquoi cet agent » : fin et discret */
+.welcome { flex: none; padding: 7px 14px; border-radius: 999px; }
+.welcome[open] { border-radius: var(--r-md); }
+.welcome summary { font-family: var(--font); font-weight: 700; font-size: .8rem; letter-spacing: .02em; line-height: 1.3; }
+.welcome p { margin: 6px 0 2px; font-size: .82rem; line-height: 1.4; }
+
+/* Barre de saisie et pied de page : toujours visibles sous la conversation */
+body.in-chat .composer { position: static; flex: none; padding: 8px 12px; }
+body.in-chat .composer-meta { margin-bottom: 4px; }
+body.in-chat .disclaimer { font-size: .7rem; line-height: 1.3; margin-top: 4px; }
+body.in-chat .footer { flex: none; padding: 6px 12px max(8px, env(safe-area-inset-bottom)); font-size: .78rem; gap: 2px 10px; }
+
+/* Texte plus gras dans les cartes */
+.theme-card-hint { font-weight: 600; }
+.theme-card-title { font-weight: 700; }
+.theme-panel-title { font-weight: 700; }
+.question { font-weight: 600; }
+.welcome p { font-weight: 500; }
+.msg { font-weight: 500; }
+.theme-toggle { width: 42px; height: 42px; padding: 0; display: inline-grid; place-items: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-card, .question, .btn-primary { transition: none; }
+  .theme-card:hover, .btn-primary:hover, .btn-outline:hover, .btn-ghost:hover, .question:hover { transform: none; }
+}
+/* Si le navigateur ne sait pas flouter l'arrière-plan : fond plus opaque pour rester lisible */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card, .welcome, .theme-card, .theme-panel, .msg-bot, .dialog, .notice, .notice-ok, .topbar, .composer { background: rgba(255, 255, 255, .92); }
+}
+
+/* ================= THÈME SOMBRE (par défaut) ================= */
+html:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #101114; --surface: #17181C; --text: #F3F3F0; --muted: #A9ABB3; --border: #34363D;
+  --deep: #F3F3F0; --deep-2: #9AA6FF; --blue: #8190FF; --focus: #9AA6FF; --danger: #FF8F86;
+  --sage-light: rgba(255, 255, 255, .09); --sage-pale: rgba(255, 255, 255, .06);
+  --glass: rgba(255, 255, 255, .07);
+  --glass-strong: rgba(255, 255, 255, .12);
+  --glass-edge: rgba(255, 255, 255, .17);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4);
+  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, .20), inset 0 -1px 0 rgba(255, 255, 255, .04);
+}
+html:not([data-theme="light"]) body { background: #14151A; }
+html:not([data-theme="light"]) body::before {
+  background:
+    radial-gradient(40vmax 40vmax at 12% 6%, rgba(255, 255, 255, .09), transparent 62%),
+    radial-gradient(46vmax 46vmax at 92% 42%, rgba(150, 155, 172, .15), transparent 62%),
+    radial-gradient(50vmax 50vmax at 18% 100%, rgba(185, 189, 202, .20), transparent 62%),
+    linear-gradient(180deg, #0B0C0F 0%, #17181D 55%, #2A2C33 100%);
+}
+html:not([data-theme="light"]) .theme-card:hover { box-shadow: 0 14px 34px rgba(0, 0, 0, .55), var(--glass-inner); background: var(--glass-strong); }
+html:not([data-theme="light"]) .theme-card-count { background: rgba(129, 144, 255, .18); color: #B4BDFF; }
+html:not([data-theme="light"]) .theme-back { background: rgba(129, 144, 255, .16); }
+html:not([data-theme="light"]) .question { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .13); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10); }
+html:not([data-theme="light"]) .question:hover { background: rgba(255, 255, 255, .15); border-color: rgba(154, 166, 255, .7); color: #fff; }
+html:not([data-theme="light"]) .btn-outline:hover, html:not([data-theme="light"]) .btn-ghost:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, .5), var(--glass-inner); }
+html:not([data-theme="light"]) .btn-primary:disabled { background: rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .45); }
+html:not([data-theme="light"]) .field input, html:not([data-theme="light"]) .composer textarea { background: rgba(255, 255, 255, .07); color: var(--text); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35); }
+html:not([data-theme="light"]) .field input:focus, html:not([data-theme="light"]) .composer textarea:focus { background: rgba(255, 255, 255, .12); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(129, 144, 255, .25); }
+html:not([data-theme="light"]) .composer textarea:disabled { background: rgba(255, 255, 255, .04); }
+html:not([data-theme="light"]) .field input::placeholder, html:not([data-theme="light"]) .composer textarea::placeholder { color: var(--muted); }
+html:not([data-theme="light"]) .msg-user { background: linear-gradient(180deg, #5668FF, #2B3FE0); color: #fff; }
+html:not([data-theme="light"]) .composer { box-shadow: 0 -6px 24px rgba(0, 0, 0, .35), var(--glass-inner); }
+html:not([data-theme="light"]) .topbar { box-shadow: 0 4px 20px rgba(0, 0, 0, .4); }
+html:not([data-theme="light"]) .dialog { box-shadow: 0 24px 60px rgba(0, 0, 0, .6), var(--glass-inner); background: rgba(34, 35, 41, .82); }
+html:not([data-theme="light"]) .dialog::backdrop { background: rgba(0, 0, 0, .55); }
+html:not([data-theme="light"]) .hero-sticker { box-shadow: 0 14px 30px rgba(0, 0, 0, .5), inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -8px 18px rgba(10, 20, 120, .35); }
+html:not([data-theme="light"]) .doc blockquote { background: var(--glass); }
+html:not([data-theme="light"]) .notice { border-left-color: var(--blue); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:not([data-theme="light"]) .card, html:not([data-theme="light"]) .welcome, html:not([data-theme="light"]) .theme-card, html:not([data-theme="light"]) .theme-panel, html:not([data-theme="light"]) .msg-bot, html:not([data-theme="light"]) .dialog, html:not([data-theme="light"]) .notice, html:not([data-theme="light"]) .notice-ok, html:not([data-theme="light"]) .topbar, html:not([data-theme="light"]) .composer { background: rgba(28, 29, 34, .96); }
+}
+html:not([data-theme="light"]) .theme-panel { background: rgba(26, 27, 32, .985); box-shadow: 0 18px 44px rgba(0, 0, 0, .65), var(--glass-inner); }
+html:not([data-theme="light"]) .theme-card[aria-pressed="true"] { box-shadow: 0 0 0 2px rgba(129, 144, 255, .45), var(--glass-shadow), var(--glass-inner); }

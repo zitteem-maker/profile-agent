@@ -2,11 +2,13 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark light">
   <title>Emeline Zitte — Agent de profil</title>
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/glass.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -16,6 +18,7 @@
       <span class="brand-sub" data-i18n="brandSub"></span>
     </div>
     <div class="topbar-actions">
+      <button type="button" class="btn-ghost theme-toggle" id="theme-toggle" aria-label="Thème / Theme"></button>
       <button type="button" class="btn-ghost" id="lang-toggle" aria-label="Changer de langue / Change language">EN</button>
       <a class="btn-ghost btn-small" href="/cv/Emeline_Zitte_CV.pdf" target="_blank" rel="noopener" data-i18n="cvShort"></a>
       <button type="button" class="btn-primary btn-small" id="contact-open" data-i18n="contact"></button>
@@ -85,17 +88,19 @@
 
     <!-- Chat -->
     <section id="chat" class="chat" hidden aria-label="Chat">
-      <details class="welcome card" id="welcome" open>
-        <summary data-i18n="about"></summary>
-        <p id="welcome-text"></p>
-      </details>
-
       <nav class="themes" aria-label="FAQ">
-        <div class="theme-row" id="theme-row" role="tablist"></div>
+        <div class="theme-row" id="theme-row"></div>
         <div class="theme-panel" id="theme-panel" hidden></div>
       </nav>
 
-      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="convo" id="convo">
+        <details class="welcome card" id="welcome">
+          <summary data-i18n="about"></summary>
+          <p id="welcome-text"></p>
+        </details>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </div>
 
       <form class="composer" id="composer">
         <div class="composer-meta">

@@ -5,7 +5,7 @@ const I18N = {
   fr: {
     brandSub: "Agent de profil",
     heroHi: "Bonjour, je suis",
-    heroSticker: "Ops IA-native ✳",
+    heroSticker: "Ops IA\u2011native ✳",
     heroLede: "Posez vos questions sur mon parcours : opérations, customer success et les outils qui les font tenir.",
     cv: "Mon CV (PDF)",
     cvShort: "CV",
@@ -42,6 +42,8 @@ const I18N = {
     cancel: "Annuler",
     deleteConfirm: "Supprimer",
     editPlaceholder: "Complétez la partie entre crochets, puis envoyez.",
+    closeThemes: "✕ Fermer",
+    questionCount: (n) => `${n} questions`,
     tooLong: "Votre message dépasse 1 000 caractères.",
     errors: {
       invalid_field: "Vérifiez les champs : tous sont obligatoires sauf le téléphone, et l'email doit être valide.",
@@ -96,6 +98,8 @@ const I18N = {
     cancel: "Cancel",
     deleteConfirm: "Delete",
     editPlaceholder: "Fill in the part in brackets, then send.",
+    closeThemes: "✕ Close",
+    questionCount: (n) => `${n} questions`,
     tooLong: "Your message is longer than 1,000 characters.",
     errors: {
       invalid_field: "Please check the fields: all are required except phone, and the email must be valid.",
@@ -191,6 +195,7 @@ function showGlobalError(message) {
 // ---------- Formulaire d'entrée ----------
 
 function showEntry({ deleted = false } = {}) {
+  document.body.classList.remove("in-chat");
   $("chat").hidden = true;
   $("entry").hidden = false;
   $("deleted-ok").hidden = !deleted;
@@ -219,6 +224,7 @@ function renderTurnstile() {
   state.turnstileWidget = window.turnstile.render("#turnstile-box", {
     sitekey: state.config.turnstileSiteKey,
     language: state.lang,
+    theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
     callback: (token) => {
       state.turnstileToken = token;
       updateSubmitState();
@@ -282,6 +288,7 @@ async function submitEntry(event) {
 function showChat(questionsLeft, history = []) {
   $("entry").hidden = true;
   $("chat").hidden = false;
+  document.body.classList.add("in-chat"); // mise en page plein écran : seule la conversation défile
   state.questionsLeft = questionsLeft;
   for (const { role, content } of history) {
     const el = addMessage(role === "user" ? "user" : "bot", content);
@@ -306,29 +313,53 @@ function questionLabel(fr) {
   return state.lang === "en" ? state.faqEn[fr] || fr : fr;
 }
 
+// Cartes de thèmes épinglées en haut du chat ; un clic ouvre la liste des questions par-dessus la conversation.
 function renderThemes() {
   const row = $("theme-row");
   const panel = $("theme-panel");
   if (!state.faq) return;
+  const open = state.faq.sections.find((s) => s.id === state.openTheme);
+
   row.replaceChildren(
     ...state.faq.sections.map((section) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "chip";
-      button.role = "tab";
-      button.textContent = section.label[state.lang];
-      button.setAttribute("aria-selected", String(state.openTheme === section.id));
-      button.addEventListener("click", () => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "theme-card";
+      card.title = section.hint?.[state.lang] || "";
+      card.setAttribute("aria-pressed", String(state.openTheme === section.id));
+      const title = document.createElement("span");
+      title.className = "theme-card-title";
+      title.textContent = section.label[state.lang];
+      const hint = document.createElement("span");
+      hint.className = "theme-card-hint";
+      hint.textContent = section.hint?.[state.lang] || "";
+      const count = document.createElement("span");
+      count.className = "theme-card-count";
+      count.textContent = t("questionCount")(section.questions.length);
+      card.append(title, hint, count);
+      card.addEventListener("click", () => {
         state.openTheme = state.openTheme === section.id ? null : section.id;
         renderThemes();
       });
-      return button;
+      return card;
     })
   );
-  const open = state.faq.sections.find((s) => s.id === state.openTheme);
+
   panel.hidden = !open;
   if (!open) return panel.replaceChildren();
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "theme-back";
+  close.textContent = t("closeThemes");
+  close.addEventListener("click", closeThemes);
+  const heading = document.createElement("h2");
+  heading.className = "theme-panel-title";
+  heading.textContent = open.label[state.lang];
+  const head = document.createElement("div");
+  head.className = "theme-panel-head";
+  head.append(heading, close);
   panel.replaceChildren(
+    head,
     ...open.questions.map((fr) => {
       const button = document.createElement("button");
       button.type = "button";
@@ -339,6 +370,21 @@ function renderThemes() {
     })
   );
 }
+
+function closeThemes() {
+  if (state.openTheme === null) return;
+  state.openTheme = null;
+  renderThemes();
+}
+
+// Fermer la liste : touche Échap, ou clic en dehors de la barre de thèmes.
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeThemes();
+});
+document.addEventListener("click", (e) => {
+  // composedPath() : le clic est analysé tel qu'il était avant le redessin des cartes.
+  if (!e.composedPath().some((node) => node.classList?.contains("themes"))) closeThemes();
+});
 
 function pickQuestion(text) {
   state.openTheme = null;
@@ -357,13 +403,19 @@ function pickQuestion(text) {
   sendMessage(text);
 }
 
+// Seule la zone de conversation défile ; on la ramène en bas.
+function scrollConvo() {
+  const box = $("convo");
+  box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+}
+
 function addMessage(role, text = "") {
   const el = document.createElement("div");
   el.className = `msg msg-${role}`;
   if (role === "user") el.textContent = text;
   else el.innerHTML = '<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>';
   $("messages").appendChild(el);
-  el.scrollIntoView({ block: "end", behavior: "smooth" });
+  scrollConvo();
   return el;
 }
 
@@ -429,7 +481,7 @@ async function sendMessage(text) {
     if (err.code === "no_session") return setTimeout(() => showEntry(), 1500);
   } finally {
     setBusy(false);
-    bot.scrollIntoView({ block: "end", behavior: "smooth" });
+    scrollConvo();
     if (state.questionsLeft > 0) $("message").focus();
   }
 }
@@ -470,6 +522,9 @@ async function deleteData() {
 
 // ---------- Événements ----------
 
+window.addEventListener("themechange", () => {
+  if (state.turnstileWidget !== null) renderTurnstile();
+});
 $("lang-toggle").addEventListener("click", () => {
   state.lang = state.lang === "fr" ? "en" : "fr";
   applyLanguage();

@@ -4,22 +4,47 @@ import profileMd from "../content/profile.md";
 import faqMd from "../content/faq.md";
 import privacyMd from "../content/politique-confidentialite.md";
 
-// Libellés courts des boutons de thèmes, par numéro de section de faq.md
-// (liste FR de la section « Éléments d'interface » de system-prompt.md).
-const THEME_LABELS = {
-  1: { fr: "Disponibilité", en: "Availability" },
-  2: { fr: "Statut et rémunération", en: "Status and pay" },
-  3: { fr: "Parcours", en: "Background" },
-  4: { fr: "IA et construction", en: "AI and building" },
-  5: { fr: "Support et CS", en: "Support and CS" },
-  6: { fr: "Ops et outils", en: "Ops and tools" },
-  7: { fr: "Management", en: "Management" },
-  8: { fr: "Facturation", en: "Billing" },
-  9: { fr: "Offres spécifiques", en: "Specific roles" },
-  10: { fr: "Motivation", en: "Motivation" },
-  11: { fr: "Vérifier les faits", en: "Fact check" },
-  12: { fr: "Pourquoi elle, par métier", en: "Why her, by role" },
-};
+// Cartes de thèmes affichées au visiteur : 6 cartes qui regroupent les 12 sections de faq.md
+// (numéros de section). faq.md n'est pas modifié : seul l'affichage regroupe les sections.
+// Une section de faq.md absente de cette liste devient une carte à part, pour ne rien perdre.
+const THEME_GROUPS = [
+  {
+    id: "roles",
+    sections: [12],
+    label: { fr: "Pourquoi elle, par métier", en: "Why her, by role" },
+    hint: { fr: "Projet, ops, CS, IA : ce qu'elle apporte à chaque poste", en: "Project, ops, CS, AI: what she brings to each role" },
+  },
+  {
+    id: "ai",
+    sections: [4],
+    label: { fr: "IA et construction", en: "AI and building" },
+    hint: { fr: "Les agents et outils qu'elle a construits", en: "The agents and tools she has built" },
+  },
+  {
+    id: "ops",
+    sections: [5, 6, 7, 8],
+    label: { fr: "Support, ops et équipes", en: "Support, ops and teams" },
+    hint: { fr: "Customer Success, process, outils, management, facturation", en: "Customer Success, processes, tools, management, billing" },
+  },
+  {
+    id: "path",
+    sections: [3, 10],
+    label: { fr: "Parcours et motivation", en: "Background and motivation" },
+    hint: { fr: "Ses choix de carrière et ce qui la motive", en: "Her career choices and what drives her" },
+  },
+  {
+    id: "terms",
+    sections: [1, 2, 9],
+    label: { fr: "Conditions et offres", en: "Terms and roles" },
+    hint: { fr: "Disponibilité, statut, rémunération, offres précises", en: "Availability, status, pay, specific roles" },
+  },
+  {
+    id: "facts",
+    sections: [11],
+    label: { fr: "Vérifier les faits", en: "Fact check" },
+    hint: { fr: "Chiffres, limites et questions piégeuses", en: "Figures, limits and tricky questions" },
+  },
+];
 
 function withRetention(text, env) {
   return text.replaceAll("{{RETENTION_DAYS}}", String(env.RETENTION_DAYS || "90"));
@@ -37,25 +62,35 @@ function cleanQuestion(raw) {
 }
 
 // Thèmes et questions de faq.md : sections « ## N. Titre », questions « **…** ✅ / ❓ ».
+// Les sections sont regroupées en cartes selon THEME_GROUPS.
 export function getFaq() {
-  const sections = [];
+  const parsed = new Map(); // numéro de section -> { title, questions }
   let current = null;
   for (const line of faqMd.split("\n")) {
     const heading = line.match(/^##\s+(\d+)\.\s+(.+?)\s*$/);
     if (heading) {
-      const id = Number(heading[1]);
-      current = {
-        id,
-        label: THEME_LABELS[id] || { fr: heading[2], en: heading[2] },
-        questions: [],
-      };
-      sections.push(current);
+      current = { title: heading[2], questions: [] };
+      parsed.set(Number(heading[1]), current);
       continue;
     }
     const question = line.match(/^\*\*(.+?)\*\*\s*(✅|❓)/);
     if (question && current) current.questions.push(cleanQuestion(question[1]));
   }
-  return { sections };
+
+  const used = new Set();
+  const sections = THEME_GROUPS.map((group) => {
+    group.sections.forEach((n) => used.add(n));
+    return {
+      id: group.id,
+      label: group.label,
+      hint: group.hint,
+      questions: group.sections.flatMap((n) => parsed.get(n)?.questions || []),
+    };
+  });
+  for (const [n, { title, questions }] of parsed) {
+    if (!used.has(n)) sections.push({ id: `s${n}`, label: { fr: title, en: title }, hint: { fr: "", en: "" }, questions });
+  }
+  return { sections: sections.filter((s) => s.questions.length) };
 }
 
 // Textes d'interface et bloc contact, tirés de system-prompt.md.

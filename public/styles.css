@@ -116,19 +116,25 @@ main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 16px; }
 
 .themes { display: flex; flex-direction: column; gap: 8px; }
 .theme-row {
-  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
-  scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
 }
-.chip {
-  flex: none; padding: 7px 13px; border-radius: 999px; font-size: .88rem;
-  border: 1.5px solid var(--sage); background: var(--surface); color: var(--deep);
+.theme-row[hidden] { display: none; }
+.theme-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
+  padding: 12px; border: 1px solid var(--blue); background: var(--surface); color: var(--text);
+  border-radius: 10px; transition: transform .2s ease, box-shadow .2s ease;
 }
-.chip[aria-selected="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+.theme-card-title { font-weight: 700; color: var(--blue); font-size: .98rem; line-height: 1.25; }
+.theme-card-hint { font-size: .85rem; line-height: 1.35; color: var(--text); }
+.theme-card-count { margin-top: auto; padding-top: 4px; font-size: .78rem; color: var(--blue); opacity: .8; }
 .theme-panel {
   display: flex; flex-direction: column; gap: 6px; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius); padding: 10px;
-  max-height: 45vh; overflow-y: auto;
+  max-height: 55vh; overflow-y: auto;
 }
+.theme-back { align-self: flex-start; padding: 4px 0; background: none; border: 0; color: var(--blue); font-weight: 600; font-size: .9rem; }
+.theme-panel-title { margin: 0 0 4px; font-size: 1.05rem; }
+@media (min-width: 720px) { .theme-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .question {
   text-align: left; justify-content: flex-start; padding: 9px 11px; font-size: .92rem;
   background: var(--sage-pale); border: 1px solid transparent; color: var(--text); border-radius: 10px;
@@ -225,9 +231,8 @@ button, .btn-primary, .btn-outline, .btn-ghost, .btn-danger { border-radius: 0; 
 .welcome { background: var(--surface); border-color: var(--text); }
 .welcome summary { font-family: var(--display); font-weight: 400; font-size: 1.15rem; color: var(--text); }
 
-.chip { border: 1px solid var(--blue); color: var(--blue); background: transparent; font-weight: 600; transition: transform .2s ease, box-shadow .2s ease; }
-.chip:hover { transform: translate(-2px, -2px); box-shadow: 2px 2px 0 var(--text); }
-.chip[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.theme-card { border-radius: 0; }
+.theme-card:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--text); }
 .theme-panel { border-radius: 0; border-color: var(--text); background: var(--surface); }
 .question { border-radius: 0; background: var(--bg); border: 1px solid transparent; }
 .question:hover { border-color: var(--blue); color: var(--blue); }
@@ -251,8 +256,8 @@ button, .btn-primary, .btn-outline, .btn-ghost, .btn-danger { border-radius: 0; 
 .doc code { border-radius: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  button, .btn-primary, .btn-outline, .btn-ghost, .chip { transition: none; }
-  .btn-primary:hover, .btn-outline:hover, .btn-ghost:hover, .chip:hover { transform: none; }
+  button, .btn-primary, .btn-outline, .btn-ghost, .theme-card { transition: none; }
+  .btn-primary:hover, .btn-outline:hover, .btn-ghost:hover, .theme-card:hover { transform: none; }
 }
 
 /* ---------- Hero (repris du site CV) ---------- */
