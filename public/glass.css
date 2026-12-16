@@ -1,0 +1,146 @@
+/* VERSION TEST : style « liquid glass » (verre dépoli) + bords arrondis + macaron.
+   Chargé après styles.css. Pour revenir à l'ancien rendu : retirer la ligne <link> de glass.css dans index.html. */
+:root {
+  --r-lg: 26px;   /* grandes cartes, panneaux, fenêtres */
+  --r-md: 18px;   /* cartes de thèmes, bulles, champs */
+  --r-sm: 14px;   /* questions, boutons */
+  --glass: rgba(255, 255, 255, .46);
+  --glass-strong: rgba(255, 255, 255, .66);
+  --glass-edge: rgba(255, 255, 255, .85);
+  --glass-shadow: 0 8px 28px rgba(31, 51, 214, .12), 0 1px 3px rgba(18, 18, 18, .08);
+  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25);
+}
+
+/* Fond coloré flou : c'est ce qui donne de la matière au verre */
+body { background: #EEF0FB; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42vmax 42vmax at 8% 6%, rgba(31, 51, 214, .30), transparent 60%),
+    radial-gradient(38vmax 38vmax at 95% 18%, rgba(255, 170, 140, .38), transparent 60%),
+    radial-gradient(46vmax 46vmax at 70% 96%, rgba(150, 120, 255, .30), transparent 60%),
+    radial-gradient(34vmax 34vmax at 4% 88%, rgba(120, 220, 200, .30), transparent 60%),
+    #F3F4FB;
+}
+
+/* Surface « verre » commune */
+.card, .welcome, .theme-card, .theme-panel, .msg-bot, .dialog, .notice, .notice-ok {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+}
+
+/* Barre du haut */
+.topbar {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--glass-edge);
+  box-shadow: 0 4px 20px rgba(31, 51, 214, .08);
+}
+
+/* Bords arrondis partout */
+.card, .welcome, .theme-panel, .dialog { border-radius: var(--r-lg); }
+.theme-card, .msg, .notice, .notice-ok { border-radius: var(--r-md); }
+.msg-user { border-bottom-right-radius: 6px; }
+.msg-bot { border-bottom-left-radius: 6px; }
+.msg-bot code, .doc code { border-radius: 8px; }
+.doc blockquote { border-radius: 14px; background: var(--glass); }
+
+/* Cartes de thèmes */
+.theme-card {
+  padding: 15px 14px; gap: 5px; color: var(--text);
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+.theme-card:hover {
+  transform: translateY(-3px);
+  background: var(--glass-strong);
+  box-shadow: 0 14px 34px rgba(31, 51, 214, .20), var(--glass-inner);
+}
+.theme-card:active { transform: translateY(0) scale(.99); }
+.theme-card-title { color: var(--blue); }
+.theme-card-count {
+  align-self: flex-start; margin-top: auto; padding: 2px 9px; border-radius: 999px;
+  background: rgba(31, 51, 214, .10); color: var(--blue); opacity: 1; font-weight: 600;
+}
+
+/* Liste des questions */
+.question {
+  border-radius: var(--r-sm); background: rgba(255, 255, 255, .55);
+  border: 1px solid rgba(255, 255, 255, .8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.question:hover { background: #fff; border-color: rgba(31, 51, 214, .45); transform: translateX(2px); }
+.theme-back { border-radius: 999px; padding: 6px 12px; background: rgba(31, 51, 214, .08); }
+
+/* Boutons : verre bleu brillant (principal) et verre clair (autres) */
+button, .btn-primary, .btn-outline, .btn-ghost, .btn-danger { border-radius: var(--r-sm); }
+.btn-primary {
+  background: linear-gradient(180deg, rgba(86, 104, 255, .95), rgba(31, 51, 214, .95));
+  color: #fff; border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: 0 8px 20px rgba(31, 51, 214, .32), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.btn-primary:hover { background: linear-gradient(180deg, rgba(100, 118, 255, 1), rgba(40, 62, 230, 1)); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(31, 51, 214, .38), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.btn-primary:disabled { background: rgba(160, 165, 190, .7); box-shadow: none; transform: none; }
+.btn-outline, .btn-ghost {
+  background: var(--glass); color: var(--text); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 4px 14px rgba(31, 51, 214, .10), var(--glass-inner);
+}
+.btn-outline:hover, .btn-ghost:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(31, 51, 214, .16), var(--glass-inner); }
+.topbar .btn-ghost { border-color: var(--glass-edge); }
+.topbar .btn-primary { background: linear-gradient(180deg, rgba(86, 104, 255, .95), rgba(31, 51, 214, .95)); }
+
+/* Champs de saisie */
+.field input, .composer textarea {
+  border-radius: var(--r-md); background: rgba(255, 255, 255, .6); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 3px rgba(18, 18, 18, .06);
+}
+.field input:focus, .composer textarea:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31, 51, 214, .16); }
+
+/* Sur téléphone, le macaron reste à droite du nom */
+.hero-row { flex-wrap: nowrap; align-items: center; }
+.hero-name { min-width: 0; }
+@media (min-width: 720px) { .hero-sticker { width: 108px; font-size: .74rem; padding: 14px; } }
+
+/* Barre de saisie du bas : verre elle aussi */
+.composer {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-edge); border-radius: var(--r-lg); padding: 12px 14px;
+  box-shadow: 0 -6px 24px rgba(31, 51, 214, .10), var(--glass-inner);
+}
+
+/* Fenêtres */
+.dialog { box-shadow: 0 24px 60px rgba(31, 51, 214, .25), var(--glass-inner); background: var(--glass-strong); }
+.dialog::backdrop { background: rgba(40, 50, 110, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* Macaron « Ops IA-native » : un rond de verre bleu, légèrement penché */
+.hero-sticker {
+  align-self: center; flex: none; display: grid; place-items: center; text-align: center;
+  width: 88px; aspect-ratio: 1; padding: 10px; border-radius: 50%;
+  font-size: .6rem; line-height: 1.2; letter-spacing: .06em; text-wrap: balance;
+  color: #fff; transform: rotate(-9deg);
+  background:
+    radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, .55), transparent 55%),
+    linear-gradient(160deg, #4F63FF, #1F33D6 70%);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 14px 30px rgba(31, 51, 214, .38), inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -8px 18px rgba(10, 20, 120, .35);
+  position: relative;
+}
+.hero-sticker::after {  /* fin liseré en pointillés, comme un tampon */
+  content: ""; position: absolute; inset: 5px; border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, .65); pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-card, .question, .btn-primary { transition: none; }
+  .theme-card:hover, .btn-primary:hover, .btn-outline:hover, .btn-ghost:hover, .question:hover { transform: none; }
+}
+/* Si le navigateur ne sait pas flouter l'arrière-plan : fond plus opaque pour rester lisible */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card, .welcome, .theme-card, .theme-panel, .msg-bot, .dialog, .notice, .notice-ok, .topbar, .composer { background: rgba(255, 255, 255, .92); }
+}
