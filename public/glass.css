@@ -124,6 +124,16 @@ button, .btn-primary, .btn-outline, .btn-ghost, .btn-danger { border-radius: var
   box-shadow: 0 -6px 24px rgba(18, 18, 24, .10), var(--glass-inner);
 }
 
+/* Barre de saisie du bas : même traitement que la barre du haut (opaque à 99 %, flou fort). */
+.composer {
+  background: linear-gradient(180deg, rgba(251, 251, 249, .995), rgba(236, 237, 240, .99));
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+}
+html:not([data-theme="light"]) .composer {
+  background: linear-gradient(180deg, rgba(34, 35, 41, .995), rgba(22, 23, 27, .99));
+}
+
 /* Fenêtres */
 .dialog { box-shadow: 0 24px 60px rgba(18, 18, 24, .28), var(--glass-inner); background: var(--glass-strong); }
 .dialog::backdrop { background: rgba(30, 32, 38, .40); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
