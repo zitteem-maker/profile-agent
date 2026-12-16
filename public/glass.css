@@ -40,6 +40,17 @@ body::before {
   box-shadow: 0 4px 20px rgba(18, 18, 24, .08);
 }
 
+/* Barre du haut : reste « verre » (teinte, bord brillant, ombre) mais opaque à 99 % + flou fort :
+   rien du contenu qui défile dessous n'est visible. */
+.topbar {
+  background: linear-gradient(180deg, rgba(251, 251, 249, .995), rgba(236, 237, 240, .99));
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+}
+html:not([data-theme="light"]) .topbar {
+  background: linear-gradient(180deg, rgba(34, 35, 41, .995), rgba(22, 23, 27, .99));
+}
+
 /* Bords arrondis partout */
 .card, .welcome, .theme-panel, .dialog { border-radius: var(--r-lg); }
 .theme-card, .msg, .notice, .notice-ok { border-radius: var(--r-md); }
