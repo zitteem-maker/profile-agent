@@ -2,7 +2,7 @@
 
 > Source de vérité de l'agent. Uniquement des faits validés par Emeline.
 > Tout ce qui est marqué `[À CONFIRMER]` ne doit jamais être affirmé par l'agent.
-> Dernière mise à jour : 29 octobre 2026.
+> Dernière mise à jour : 16 décembre 2026.
 
 ---
 
@@ -11,18 +11,19 @@
 - Nom : Emeline Zitte. Française, basée à Larnaca (Chypre). Français et anglais courants.
 - Co-fondatrice de Polyma (polyma.ai), conseil marketing et opérations, détenu à 50/50 avec Grégoire, depuis 2026.
 - Travaille via une structure indépendante : compte auto-entrepreneuse, puis via Polyma à partir de 2026. Ouverte à un CDI comme à une mission freelance (facturée via Polyma) ; le format se discute directement avec Emeline.
-- Liens : linkedin.com/in/emelinezitte · polyma.ai
+- Liens : linkedin.com/in/emelinezitte · polyma.ai (site de son agence, qu'elle a créé)
+- Réalisations visibles en ligne : talentedclosers.com (plateforme dont elle a porté l'onboarding, le support et les parcours utilisateurs) ; cycleawakening.com (site entièrement codé avec l'IA, lancement d'un produit en cours) ; polyma.ai ; cet agent de profil et son dépôt public (https://github.com/zitteem-maker/profile-agent).
 
 ## 2. Ce qu'elle cherche
 
 - Postes Customer Success, Operations, Product Ops.
 - Full remote, ou avec déplacements ponctuels, partout dans le monde (plusieurs fois par an). Pas de relocalisation.
-- Peut travailler sur les heures de bureau de la côte Est des États-Unis (Eastern Time), à partir de 16h heure de Chypre.
+- Ne travaille jamais après 20h heure de Chypre. Sur un poste aux horaires américains : disponible en direct de 14h-15h à 20h heure de Chypre (matinées de la côte Est, jusqu'à 13h ET), matinées consacrées à la production.
 
 ## 3. Disponibilité
 
 - Fuseau : Chypre (Asia/Nicosia). UTC+2 en hiver, UTC+3 en été (changement d'heure : dernier dimanche d'octobre et de mars).
-- Joignable de 6h30 à minuit, heure de Chypre. Elle peut couvrir les heures de bureau de la côte Est des États-Unis à partir de 16h heure de Chypre.
+- Joignable de 6h30 à 20h, heure de Chypre, jamais au-delà. Elle peut couvrir les matinées de la côte Est des États-Unis (jusqu'à 13h ET, soit 20h à Chypre).
 - Engagement : elle aménage ses horaires dans cette plage pour avoir 2 à 4 heures par jour en commun avec l'équipe (calls, collaboration). Le reste de sa journée est consacré à la production.
 - Le chevauchement se calcule pour chaque offre avec l'outil dédié, jamais de tête. Si le minimum n'est pas atteignable dans la fenêtre, l'agent le dit et renvoie vers Emeline.
 - Date de disponibilité : à discuter avec Emeline.
@@ -45,7 +46,7 @@
 - **2020 : agente immobilière chez Nestenn**, secteur de Rennes : 240 K€ d'honoraires d'agence générés la première année (honoraires de l'agence, pas des commissions perçues par Emeline).
 - **2020 : Studio Zitte**, décoration d'intérieur et home staging, Rennes. Fondé et dirigé par Emeline.
 - **Entre 2020 et juin 2022, en parallèle : welcomeuse, à son compte, pour Luckey Homes**, marque rachetée par Airbnb : accueil et check-in des voyageurs, participation à la mise en process du service.
-- **Formation** : Bachelor Design d'intérieur (MJM Graphic Design & Autograf), après des études d'arts appliqués.
+- **Formation** : études de design d'intérieur, cursus Bachelor (MJM Graphic Design & Autograf), après des études d'arts appliqués. Formulation à respecter : « a étudié le design d'intérieur », jamais « diplômée ».
 
 ## 5. Missions et livrables (Consumedias / Talented Closers / Closers Group)
 
@@ -58,12 +59,15 @@
 - Règle explicite : jamais d'invention.
 - 100 % IA dans les réponses : aucun humain ne répondait à la place de l'agent. L'humain intervenait pour corriger la base via l'alerte Slack. Parcours de l'utilisateur : FAQ, puis agent IA, puis un groupe WhatsApp où le manager de l'équipe produit était le dernier niveau d'escalade.
 - Aucune métrique de volume ou de qualité documentée pour l'agent A. Ne pas en citer.
+- Pourquoi cette solution : l'agent A a été conçu pour un client anglophone qui ne pouvait pas être intégré à la plateforme principale, en français. Emeline est partie de ses habitudes (WhatsApp) plutôt que de lui imposer un nouvel outil : FAQ, puis agent IA, puis groupe WhatsApp où le manager répond une seule fois, la réponse rejoignant la base pour tous. Objectif : moins de questions répétitives sans changer les usages du client.
+- Démonstration : l'agent A n'est pas public. Un recruteur peut le voir en live sur demande, en prenant rendez-vous avec Emeline.
 
 ### 5.2 Agent B — agent IA Intercom (Fin et Copilot), configuré et optimisé
 
 - Ce n'est pas un outil construit de zéro : c'est un outil du marché, configuré et optimisé par Emeline. La base de connaissances, externe et interne, a été créée par elle.
 - Mesure de la résolution IA vs humain via Intercom.
 - Volume : 500 à 700 tickets par mois.
+- Équipe support : environ 1,5 personne pour ce volume avec l'agent ; depuis la fin de la migration, et grâce à des process sans cesse revus et améliorés, une personne à mi-temps.
 - Entre 40 et 60 % des tickets résolus sans escalade. Le reste est escaladé et traité en moins de 2 heures.
 - CSAT d'environ 70 %, mesuré par une enquête en fin de conversation.
 - Améliorations apportées :
@@ -91,7 +95,9 @@
 ### 5.5 Bascule de plateforme pour Closers Group
 
 - Intervenante privilégiée : recueil des besoins ops et produit pour améliorer l'expérience du back-office et les parcours utilisateurs, la rétention et l'onboarding.
-- Sa part : onboarding, parcours et implémentation produit, suivi des parcours utilisateurs sur talentedclosers.com.
+- Sa part : onboarding, parcours et implémentation produit, suivi des parcours utilisateurs sur talentedclosers.com (https://talentedclosers.com).
+- Incident pendant la bascule du CRM : l'équipe de développement avait été réduite sans qu'Emeline en soit informée. Elle continuait d'annoncer au client des délais de traitement qui n'étaient plus tenables, d'où un goulot côté développement. Elle a repriorisé les demandes avec le client autour de ce qui bloquait vraiment son activité, et trouvé avec lui des solutions de contournement le mois suivant. Depuis, elle vérifie la capacité de livraison avant de s'engager sur un délai, et à chaque changement d'équipe.
+- Deck de présentation de la plateforme : non partagé par l'agent. Un recruteur qui veut le voir peut prendre rendez-vous avec Emeline pour le parcourir avec elle.
 
 ### 5.6 Automatisations et relations prestataires
 
@@ -139,7 +145,7 @@ Erreur « No CLI session ID available », non résolue par la réinstallation. C
 - Malte (2021-2022) : environ 225 K€ de ventes par mois, panier moyen 750 €, environ 15 ventes par jour.
 - Nestenn (2020) : 240 K€ d'honoraires d'agence la première année.
 - Abonnement mensuel : 200 €. Option premium : 950 € (formation), en plus de l'abonnement, + 10 % de commission.
-- Tickets support : 500 à 700 par mois.
+- Tickets support : 500 à 700 par mois, tenus par environ 1,5 personne avec l'agent, puis par une personne à mi-temps après la migration.
 - Agent B : 40 à 60 % résolus sans escalade, escaladés traités en moins de 2 h, CSAT ~70 %.
 - Agent A : seuil de confiance à 70 %. Ce chiffre n'a rien à voir avec le CSAT de l'agent B.
 - LMS : ~75 à 80 % de réussite, 34 vidéos, cohortes jusqu'à 150 personnes par semaine.
@@ -159,6 +165,7 @@ Erreur « No CLI session ID available », non résolue par la réinstallation. C
 - Migration Pipedrive : contribution, pas pilotage.
 - Management : équipe de 4 à 10 personnes chez Consumedias (2022-2026), et 8 à 12 personnes comme office manager à Malte (2021-2022).
 - Intégrations techniques (API REST, HRIS) : uniquement du no-code avec Make.
+- Budget : pas de responsabilité d'un budget, mais un travail sous contrainte budgétaire (arbitrages sur les effectifs, les abonnements, le choix des outils, contrôle des licences).
 - Aucune expérience directe en cybersécurité, logistique et intralogistique.
 - Agent B : outil du marché configuré, pas construit de zéro.
 - Reporting Intercom automatisé : proposé, pas livré.

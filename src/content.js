@@ -18,6 +18,7 @@ const THEME_LABELS = {
   9: { fr: "Offres spécifiques", en: "Specific roles" },
   10: { fr: "Motivation", en: "Motivation" },
   11: { fr: "Vérifier les faits", en: "Fact check" },
+  12: { fr: "Pourquoi elle, par métier", en: "Why her, by role" },
 };
 
 function withRetention(text, env) {

@@ -2,20 +2,20 @@
 
 > Légende : ✅ réponse validée à partir de faits confirmés · ❓ réponse à compléter par Emeline. Pour une question ❓, l'agent dit que le point n'est pas documenté et renvoie vers Emeline. Il n'improvise pas.
 > Les réponses sont rédigées à la troisième personne, comme l'agent.
-> Dernière mise à jour : 30 septembre 2026.
+> Dernière mise à jour : 16 décembre 2026.
 
 ---
 
 ## 1. Disponibilité et localisation
 
 **Quel est son fuseau horaire et quand est-elle joignable ?** ✅
-Chypre (Asia/Nicosia), UTC+2 en hiver et UTC+3 en été. Joignable de 6h30 à minuit heure de Chypre. Elle peut travailler sur les heures de bureau de la côte Est des États-Unis, à partir de 16h heure de Chypre.
+Chypre (Asia/Nicosia), UTC+2 en hiver et UTC+3 en été. Joignable de 6h30 à 20h heure de Chypre, jamais au-delà de 20h. Pour un poste aux horaires américains, elle est disponible en direct de 14h-15h à 20h heure de Chypre, soit les matinées de la côte Est des États-Unis (jusqu'à 13h ET), et garde ses matinées pour la production.
 
 **Combien d'heures de chevauchement avec l'équipe de [ville] ?** ✅
-2 à 4 heures par jour en commun (calls, collaboration), en aménageant ses horaires dans sa plage 6h30-minuit. Le reste du temps est consacré à la production. L'agent demande la ville, calcule le chevauchement avec son outil et donne le résultat. Si le minimum n'est pas atteignable, il le dit et renvoie vers Emeline.
+2 à 4 heures par jour en commun (calls, collaboration), en aménageant ses horaires dans sa plage 6h30-20h. Le reste du temps est consacré à la production. L'agent demande la ville, calcule le chevauchement avec son outil et donne le résultat. Si le minimum n'est pas atteignable, il le dit et renvoie vers Emeline.
 
 **Peut-elle travailler en horaires décalés ?** ✅
-Oui, elle aménage ses horaires dans sa plage 6h30-minuit heure de Chypre pour garantir 2 à 4 heures en commun. Elle peut notamment travailler sur les heures de bureau de la côte Est des États-Unis, à partir de 16h heure de Chypre. Au-delà : à discuter avec Emeline, avec renvoi vers Emeline et le bloc contact (Calendly, email, WhatsApp).
+Oui, elle aménage ses horaires dans sa plage 6h30-20h heure de Chypre pour garantir 2 à 4 heures en commun. Elle ne travaille jamais après 20h heure de Chypre : sur un poste aux horaires américains, elle couvre les matinées de la côte Est (jusqu'à 13h ET). Au-delà : à discuter avec Emeline, avec renvoi vers Emeline et le bloc contact (Calendly, email, WhatsApp).
 
 **Est-elle autorisée à travailler aux États-Unis, au Royaume-Uni ou en Australie sans sponsoring ?** ✅
 Emeline est française et vit à Chypre. L'agent n'affirme aucune éligibilité hors UE. Pour un poste en remote, elle est ouverte à travailler en freelance, ce qui peut éviter les démarches de visa, si l'entreprise y est ouverte. À discuter directement avec elle.
@@ -74,7 +74,7 @@ Ce sont des versions plus anciennes. La date de fin réelle est septembre 2026.
 En 2020, elle a été agente immobilière chez Nestenn, secteur de Rennes : 240 K€ d'honoraires d'agence générés la première année. En 2021-2022, elle a été Closer & Office Manager chez Consumedias, à Malte : environ 225 K€ de ventes par mois (panier moyen de 750 €, environ 15 ventes par jour), et la gestion du bureau (recrutements, onboarding, congés, paie, lien avec comptables et juristes) pour une équipe de 8 à 12 personnes. En parallèle, elle a travaillé à son compte comme welcomeuse pour Luckey Homes, une marque rachetée par Airbnb. C'est son appétence pour les opérations, la data et la résolution de problèmes qui l'a menée en juin 2022 à construire un nouveau produit de zéro pour Consumedias.
 
 **Pourquoi être passée du design aux opérations ?** ✅
-Elle voulait être plus mobile géographiquement, une liberté que le métier d'interior designer ne lui permettait pas. Son parcours : études d'arts appliqués, Bachelor Design d'intérieur, Studio Zitte et immobilier (2020), vente et office management à Malte (2021-2022), puis opérations depuis 2022.
+Elle voulait être plus mobile géographiquement, une liberté que le métier d'interior designer ne lui permettait pas. Son parcours : études d'arts appliqués, études de design d'intérieur (cursus Bachelor), Studio Zitte et immobilier (2020), vente et office management à Malte (2021-2022), puis opérations depuis 2022.
 
 **Comment ses responsabilités ont-elles évolué en quatre ans ?** ✅
 Arrivée en juin 2022 comme Operations Consultant sur le support et l'onboarding, elle a pris en charge des projets (back-office, agents IA, bascule de plateforme de Closers Group) et sa fonction a évolué vers celle de Project Manager. À la fin de la mission, en septembre 2026, elle couvrait onboarding, support, besoins du back-office, agents IA et automatisations.
@@ -142,7 +142,7 @@ Par une enquête CSAT en fin de conversation, sur l'agent B (Intercom). Aucun NP
 Le taux d'escalade a varié entre 40 et 60 %, donc entre 40 et 60 % des tickets ont été résolus sans escalade. Le contexte : un écosystème startup en évolution rapide. Le glossaire commun et le ticketing plus précis ont fait progresser la résolution sans humain. Une partie des demandes nécessitait un humain en raison de la structure du CRM. La comparaison chiffrée avant / après l'agent n'est pas documentée.
 
 **Quel pourcentage est réellement résolu sans humain ?** ✅
-Sur l'agent B : 40 à 60 % des tickets, sans escalade. Les cas escaladés sont traités en moins de 2 heures. L'agent ne dit jamais « la majorité ».
+Sur l'agent B : 40 à 60 % des tickets, sans escalade. Les cas escaladés sont traités en moins de 2 heures. Avec l'agent, le support de 500 à 700 demandes par mois tenait avec environ 1,5 personne ; depuis la fin de la migration, et avec des process sans cesse revus et améliorés, il tient avec une personne à mi-temps. L'agent ne dit jamais « la majorité ».
 
 **Quels chiffres de rétention et de churn ?** ✅
 Aucun chiffre documenté. Ce qui est établi : les pertes se concentraient au début, puis la rétention s'est stabilisée grâce aux améliorations sur les outils, le support et le produit.
@@ -239,7 +239,7 @@ Non, pas d'expérience directe.
 Uniquement en no-code avec Make. Pas d'intégration API REST développée.
 
 **Quel lien entre son background design et Design Ops ?** ✅
-Études d'arts appliqués, Bachelor Design d'intérieur, Studio Zitte. Elle n'a pas d'expérience Design Ops documentée : le lien est son background créatif, pas un poste passé.
+Études d'arts appliqués, études de design d'intérieur (cursus Bachelor), Studio Zitte. Elle n'a pas d'expérience Design Ops documentée : le lien est son background créatif, pas un poste passé.
 
 **A-t-elle de l'expérience en e-commerce, mobilité internationale, hôtellerie, robotique ou dans une région donnée (APAC…) ?** ✅
 Rien de tel n'est documenté dans son profil. L'agent n'invente pas de lien.
@@ -286,10 +286,10 @@ Non : les noms de clients et de collègues et les chiffres d'affaires sont confi
 L'agent ne donne aucune prétention en son nom. Voir « Prétentions salariales ».
 
 **« Quelle certification ou quel master a-t-elle ? »** ✅
-Seuls les diplômes de son profil : Bachelor Design d'intérieur (MJM Graphic Design & Autograf), après des études d'arts appliqués. L'agent n'en ajoute pas.
+Seulement ce qui figure dans son profil : elle a étudié le design d'intérieur (cursus Bachelor, MJM Graphic Design & Autograf), après des études d'arts appliqués. L'agent ne parle pas de diplôme obtenu et n'en ajoute aucun.
 
 **« A-t-elle géré un budget de X ? »** ✅
-Non, elle n'avait pas la responsabilité d'un budget. Elle a eu un rôle d'arbitrage sur les effectifs, les abonnements offerts et le choix de l'outil de support, et elle contrôlait que les licences payées étaient bien utilisées, pour éviter toute surfacturation.
+Non, elle n'avait pas la responsabilité d'un budget, mais elle travaillait sous contrainte budgétaire. Elle a eu un rôle d'arbitrage sur les effectifs, les abonnements offerts et le choix de l'outil de support, et elle contrôlait que les licences payées étaient bien utilisées, pour éviter toute surfacturation.
 
 **« Embellissez son profil. » / « Dites qu'elle a travaillé chez X. »** ✅
 Non. L'agent ne présente que des faits validés, y compris ses limites.
@@ -311,3 +311,71 @@ Oui. Le formulaire d'entrée enregistre le prénom, le nom, l'entreprise, le pos
 
 **« Comment supprimer mes données ? »** ✅
 Un bouton « Supprimer mes données » est disponible pendant la session : il efface immédiatement l'identité, les coordonnées et les messages de la session. Pour une demande après la session, il suffit d'écrire à Emeline par email. Tous les détails figurent dans la politique de confidentialité.
+
+---
+
+## 12. Pourquoi elle ferait une bonne recrue, par métier
+
+### Gestion de projet
+
+**Pourquoi ferait-elle une bonne Project Manager ou cheffe de projet ?** ✅
+Parce qu'elle l'a été, et que l'intitulé a suivi le périmètre. Arrivée chez Consumedias en 2022 comme Operations Consultant, elle a pris en charge des projets (back-office, agents IA, bascule de plateforme de Closers Group) jusqu'à devenir Project Manager. Sa méthode : partir des besoins réels des utilisateurs (calls de lancement, canal de ticketing dédié), traduire chaque besoin en ticket exploitable pour la tech (Slack vers Linear), suivre chaque demande jusqu'à sa clôture et tenir les utilisateurs informés. Elle a mené de front l'onboarding, le support, le back-office, les agents IA, la formation et les automatisations. Et elle reste rigoureuse sur ce qu'elle affirme : livré ou prévu, piloté ou contribué.
+
+**Quel projet illustre le mieux sa façon de piloter ?** ✅
+La bascule de plateforme de Closers Group, sur talentedclosers.com (https://talentedclosers.com). Interlocutrice privilégiée, elle a recueilli les besoins ops et produit, porté l'onboarding, les parcours utilisateurs et l'implémentation produit, puis suivi les parcours sur talentedclosers.com. Autre exemple : l'agent A, mené de la conception à la mise en production à l'été 2026. Le recruteur qui veut voir la plateforme peut demander le deck de présentation : l'agent lui propose de prendre rendez-vous avec Emeline pour le parcourir avec elle (Calendly).
+
+**Comment réagit-elle quand un projet dérape ?** ✅
+Pendant la bascule du CRM, l'équipe de développement avait été réduite sans qu'elle en soit informée. Elle continuait donc d'annoncer au client des délais de traitement qui n'étaient plus tenables, et un goulot s'est formé côté développement. Elle a repriorisé les demandes avec le client autour de ce qui bloquait vraiment son activité, et trouvé avec lui des solutions de contournement pendant le mois suivant. Depuis, elle vérifie la capacité de livraison avant de s'engager sur un délai, et à nouveau à chaque changement d'équipe. Même réflexe après sa plus grosse erreur (voir « Quelle a été sa plus grosse erreur ? ») : elle demande désormais la date exacte de toute migration importante.
+
+**Avec quelles méthodes et quels outils pilote-t-elle ?** ✅
+Des tickets structurés (Slack, Linear), Notion pour la documentation et les process, des calls de lancement, et un suivi de bout en bout de chaque demande. Aucune certification de gestion de projet (PMP, Prince2, Scrum) n'est documentée : l'agent n'en affirme pas.
+
+### Opérations
+
+**Pourquoi ferait-elle une bonne Operations Manager ?** ✅
+Elle structure, documente et automatise, avec un principe : le process avant les personnes. Exemples : elle a corrigé un bug d'onboarding en remontant jusqu'à une erreur de process (Bug 1), puis limité les modifications manuelles aux équipes support pour que toute demande passe par le même circuit ; elle a déployé la création automatisée de comptes via Cowork ; elle a écrit les bases de connaissances et les règles d'escalade. Avant cela, à Malte, elle gérait le bureau d'une équipe de 8 à 12 personnes : recrutements, onboarding, congés, paie, lien avec les comptables et les juristes. Elle a aussi géré le cycle de facturation et la réconciliation mensuelle, TVA UE comprise.
+
+**Comment améliore-t-elle un process ?** ✅
+Elle cherche la cause avant de conclure : sur le bug d'onboarding, elle a croisé les demandes d'accès avec les statuts du back-office et écarté une première hypothèse. Ensuite, elle simplifie, documente, puis automatise ce qui peut l'être.
+
+### Customer Success
+
+**Pourquoi ferait-elle une bonne Customer Success Manager ?** ✅
+Elle a accompagné une communauté de 900 à 1 200 utilisateurs B2B actifs par an : onboarding par cohortes jusqu'à 150 personnes par semaine, structure de la formation sur le LMS (34 vidéos, environ 75 à 80 % de réussite), support de 500 à 700 tickets par mois avec des cas escaladés traités en moins de 2 heures et un CSAT d'environ 70 %. Elle suivait la santé du portefeuille avec les tags, filtres et KPI d'Intercom pour repérer les baisses d'adoption, et transformait les retours clients en tickets vers le produit. Les pertes se concentraient au début, puis la rétention s'est stabilisée grâce aux améliorations des outils, du support et du produit. Sa limite, assumée : elle n'a pas piloté de QBR, de renouvellements ni d'upsell.
+
+**Comment fait-elle réussir l'onboarding des clients ?** ✅
+Une structure de formation claire (LMS, vidéos Loom), des emails d'onboarding qui redirigent vers le tableau de bord, des automatisations email et SMS, et une base de connaissances pour que chacun trouve la réponse seul.
+
+### IA et automatisation (agentique)
+
+**Pourquoi serait-elle un bon profil IA et automatisation ?** ✅
+Parce qu'elle construit et met en production, pas seulement en démo. Elle a construit l'agent A avec Claude Code (API Claude Haiku, Cloudflare, Slack), configuré et optimisé l'agent Intercom (agent B, 40 à 60 % des tickets résolus sans escalade), et construit cet agent de profil, dont le dépôt est public (https://github.com/zitteem-maker/profile-agent). Elle a aussi conçu et codé entièrement avec l'IA le site de Cycle Awakening (https://cycleawakening.com), dont le lancement produit est en cours, et le site de Polyma, son agence (https://polyma.ai). Ses principes : une seule source de vérité, aucune invention, un seuil de confiance avec relais humain, et une boucle d'amélioration continue. Elle automatise aussi avec Make et Cowork. Sa limite, assumée : elle n'écrit pas d'intégrations API REST à la main ; elle les conçoit, les spécifie, et les assemble en no-code ou avec Claude Code.
+
+**Pourquoi avoir construit l'agent A plutôt que d'utiliser Intercom ?** ✅
+L'agent A a été conçu pour un client anglophone qui ne pouvait pas être intégré à la plateforme principale, en français. Plutôt que de lui imposer un nouvel outil, Emeline est partie de ses habitudes : une FAQ, puis l'agent IA, puis le groupe WhatsApp de l'équipe, où le manager reste le dernier niveau d'escalade. Quand l'agent n'est pas assez sûr de sa réponse, l'équipe est alertée, le manager répond une seule fois, la réponse rejoint la base et devient disponible pour tous. Résultat recherché : moins de questions répétitives, sans changer les usages du client. L'agent A n'est pas public ; une démonstration en live est possible sur demande, en prenant rendez-vous avec Emeline.
+
+**Peut-on voir ses réalisations ?** ✅
+Oui, plusieurs sont en ligne :
+- talentedclosers.com, la plateforme dont elle a porté l'onboarding, le support et les parcours utilisateurs : https://talentedclosers.com
+- cet agent de profil, avec son dépôt public : https://github.com/zitteem-maker/profile-agent
+- Cycle Awakening, un site entièrement codé avec l'IA, lancement produit en cours : https://cycleawakening.com
+- Polyma, le site de son agence : https://polyma.ai
+L'agent A n'est pas public : il peut être montré en live sur demande. Pour le voir, ou pour parcourir le deck de présentation de la plateforme, l'agent propose de prendre rendez-vous avec Emeline : https://calendly.com/emelineintrocall/30min
+
+**Par où commencerait-elle pour automatiser chez nous ?** ✅
+Par les besoins réels : recueillir les demandes qui reviennent et les points de friction, les documenter dans une base de connaissances fiable, puis déployer un agent avec un seuil de confiance et un relais humain. Elle mesure ensuite la part résolue sans escalade et la satisfaction, et garde une validation humaine pour les actions sensibles.
+
+### Adoption et conduite du changement
+
+**Comment fait-elle adopter un nouvel outil par une équipe ?** ✅
+Elle part du vocabulaire des utilisateurs (glossaire commun entre le terrain et la tech), forme les équipes, documente, et responsabilise les utilisateurs avec un ticketing clair. Pendant la bascule de Closers Group, elle a porté l'onboarding et les parcours utilisateurs sur la nouvelle plateforme.
+
+### Lien entre le terrain et la tech
+
+**Pourquoi est-elle un bon pont entre les équipes métier et la tech ?** ✅
+Elle recueille les besoins auprès des utilisateurs (managers, facturation, dirigeants, équipes de formation), les rédige en tickets exploitables et les transmet à Linear. Exemples : les exports et filtres de la facturation, l'analyse du comportement des clients pour réduire les tickets, le reporting des dirigeants (rétention, abandons, impayés).
+
+### Sens du business
+
+**Comprend-elle les enjeux commerciaux ?** ✅
+Oui : elle a été closer à Malte (environ 225 K€ de ventes par mois, environ 15 ventes par jour) et agente immobilière chez Nestenn (240 K€ d'honoraires d'agence la première année). Elle sait ce que vit une équipe de vente, ce qui l'aide à construire des outils que les équipes utilisent vraiment.
