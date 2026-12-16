@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark light">
   <title>Emeline Zitte — Agent de profil</title>
@@ -88,17 +88,19 @@
 
     <!-- Chat -->
     <section id="chat" class="chat" hidden aria-label="Chat">
-      <details class="welcome card" id="welcome" open>
-        <summary data-i18n="about"></summary>
-        <p id="welcome-text"></p>
-      </details>
-
       <nav class="themes" aria-label="FAQ">
         <div class="theme-row" id="theme-row"></div>
         <div class="theme-panel" id="theme-panel" hidden></div>
       </nav>
 
-      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="convo" id="convo">
+        <details class="welcome card" id="welcome">
+          <summary data-i18n="about"></summary>
+          <p id="welcome-text"></p>
+        </details>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </div>
 
       <form class="composer" id="composer">
         <div class="composer-meta">
