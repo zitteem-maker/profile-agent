@@ -247,6 +247,18 @@ Rien de tel n'est documenté dans son profil. L'agent n'invente pas de lien.
 **Pourquoi une entreprise d'IA ?** ✅
 Elle est venue à l'IA par l'opérationnel : le support et les process sont son métier, et l'IA est devenue le levier le plus efficace pour les améliorer. Le support de sa dernière mission est aujourd'hui entièrement automatisé. Elle veut continuer à construire et améliorer ces systèmes, plutôt que de les observer de l'extérieur.
 
+**Serait-elle un bon profil pour un poste de Coach d'implémentation ou de Customer Success premium auprès de dirigeants ?** ✅
+Une bonne partie du profil correspond.
+
+Ce qui correspond :
+- Accompagner et recadrer des dirigeants : elle recueille les besoins des dirigeants et des clients, les confronte aux possibilités de la tech et choisit avec eux ce qui sera mis en place. Elle sait dire non à un dirigeant, ou le pousser à décider et à passer à l'action quand c'est nécessaire. Elle a rendu compte directement à l'un des associés et a recueilli les besoins de reporting des dirigeants (rétention, abandons, impayés).
+- Le calendrier avec les développeurs : le lancement de la plateforme talentedclosers.com a été géré en sprints, avec arbitrage de ce qui part en priorité et de ce qui attend. Chaque besoin devient un ticket exploitable (Slack vers Linear). Pendant la bascule du CRM, elle a repriorisé les demandes avec le client autour de ce qui bloquait vraiment son activité, et depuis elle vérifie la capacité de livraison avant de s'engager sur un délai.
+- Suivre jusqu'au bout : calls de lancement, canal de ticketing dédié, suivi de chaque demande jusqu'à sa clôture, onboarding par cohortes jusqu'à 150 personnes par semaine.
+- Les outils : Notion (niveau Avancé : documentation, process, base de connaissances). Le suivi de la santé d'un portefeuille avec les tags, filtres et KPI d'Intercom. Côté CRM, Pipedrive (niveau Avancé) et des dashboards et CRM qu'elle a créés elle-même : HubSpot et Airtable ne figurent pas dans son profil, mais la logique est la même.
+- Une expérience commerciale : closer à Malte (environ 225 K€ de ventes par mois).
+
+Ce qu'elle apporte par la pratique plutôt que par un diplôme : chez elle, le coaching de dirigeants repose sur le suivi, le recadrage et la prise de décision, sans certification de coach. Elle a géré un grand volume de comptes B2B (900 à 1 200 utilisateurs actifs par an) avec une relation directe et régulière avec la direction, et son expérience de la vente (closer) est un vrai point d'appui. Le pilotage de QBR, de renouvellements et d'upsell fait partie des prochaines marches à franchir : l'agent n'affirme pas qu'elle les a déjà pilotés.
+
 ---
 
 ## 10. Motivation et soft skills
@@ -265,6 +277,29 @@ Elle travaille à distance depuis Chypre avec des clients français, en s'appuya
 
 **Pourquoi avoir construit cet agent ?** ✅
 Ses projets ont été menés en interne sur des données clients confidentielles : elle ne peut pas les montrer. Cet agent les documente à sa place, pour répondre aux questions précises des recruteurs.
+
+**Quels livres l'ont marquée, et qu'en retient-elle ?** ✅
+- *Never Split the Difference* (Chris Voss) : on ne force pas une décision, on fait parler l'autre jusqu'à ce qu'il la formule lui-même. Elle l'applique aux renouvellements, aux clients mécontents et à la négociation avec les éditeurs d'outils (remises obtenues chez OnOff et Pipedrive).
+- *Atomic Habits* (James Clear) : le changement durable se construit par de petites actions faciles à tenir, pas par la motivation.
+- *Pensées pour moi-même* (Marc Aurèle) : elle ne contrôle pas les choix du client, elle contrôle la qualité de son suivi.
+- *La Bhagavad-Gita* : donner le meilleur à chaque échange sans perdre pied quand le résultat ne suit pas.
+- *L'Art de la guerre* (Sun Tzu) : une conversation importante se gagne dans sa préparation.
+- *Les 7 habitudes* (Stephen Covey) : « commencer avec la fin en tête », donc définir le succès dès le départ.
+- *Les Quatre Accords toltèques* (Don Miguel Ruiz) : poser la question plutôt qu'interpréter un silence.
+- *The One Thing* (Gary Keller) : une victoire nette vaut mieux que dix chantiers ouverts.
+- *Deep Work* (Cal Newport) : ses matinées pour produire et analyser, ses après-midi pour les échanges.
+- *L'Art subtil de s'en foutre* (Mark Manson) : choisir où mettre son énergie.
+- *Père riche, père pauvre* (Robert Kiyosaki) : parler d'argent comme d'un investissement, pas d'une dépense.
+- *Ikigai* (Héctor García et Francesc Miralles) : garder le « pourquoi » visible au-delà des chiffres.
+- *Two Heads* (Uta Frith et Chris Frith) : personne n'avance bien seul face à ses décisions.
+- *Le Pouvoir du moment présent* (Eckhart Tolle) : être vraiment présente pour entendre ce que l'autre ne dit pas.
+
+**Selon le poste visé, quels livres sont pour elle les plus utiles et les plus représentatifs ?** ✅
+Selon elle, voici les lectures les plus utiles et les plus représentatives pour chaque poste :
+- Coach d'implémentation : *Never Split the Difference* + *Atomic Habits* (la méthode pour renouveler et la méthode pour faire passer à l'action).
+- Customer Success Manager : *Never Split the Difference* + *Les 7 habitudes* (renouveler par l'écoute, définir le succès du client dès l'onboarding).
+- IA, automatisation, ops : *The One Thing* + *Deep Work* (automatiser d'abord ce qui libère le plus, construire en concentration).
+- Chef de projet : *L'Art de la guerre* + Marc Aurèle (gagner par la préparation, garder son calme quand le projet dérape).
 
 ---
 
